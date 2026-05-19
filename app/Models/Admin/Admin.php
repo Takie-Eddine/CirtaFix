@@ -10,6 +10,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 class Admin extends Authenticatable implements CanResetPasswordContract
 {
@@ -33,6 +34,15 @@ class Admin extends Authenticatable implements CanResetPasswordContract
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+
+
+
+
+    public function profile(){
+        return $this->hasOne(AdminProfile::class,'admin_id' , 'id')
+        ->withDefault();
+    }
 
 
     public function sendPasswordResetNotification($token){
