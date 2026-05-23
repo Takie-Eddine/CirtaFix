@@ -25,7 +25,7 @@
                                     </li>
                                     <li class="breadcrumb-item"><a href="{{route('admin.artisanat')}}">Artisants</a>
                                     </li>
-                                    <li class="breadcrumb-item active"><a href="">Add Artisanat</a>
+                                    <li class="breadcrumb-item active"><a href="">Edit Artisanat</a>
                                     </li>
                                 </ol>
                             </div>

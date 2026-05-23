@@ -1,8 +1,11 @@
 <?php
 
 use App\Http\Controllers\Admin\ArtisanatController;
+use App\Http\Controllers\Admin\ArtisanController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\RoleController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -28,6 +31,37 @@ Route::group(['namespace' => 'Admin' ,'middleware' => ['auth:admin', 'verified']
         Route::post('/update/{id}', [ArtisanatController::class, 'update'])->name('artisanat.update');
         Route::delete('/delete/{id}', [ArtisanatController::class, 'delete'])->name('artisanat.delete');
     });
+    Route::group(['prefix'=>'user'  ],function(){
+        Route::get('/', [UserController::class, 'index'])->name('user');
+                Route::get('/create', [UserController::class, 'create'])->name('user.create');
+                Route::post('/store', [UserController::class, 'store'])->name('user.store');
+                Route::get('/edit/{id}', [UserController::class, 'edit'])->name('user.edit');
+                Route::post('/update/{id}', [UserController::class, 'update'])->name('user.update');
+                Route::delete('/delete/{id}', [UserController::class, 'delete'])->name('user.delete');
+                // Route::get('/view/{id}', [UserController::class, 'view'])->name('user.view');
+                // Route::post('/status/{id}', [UserController::class, 'status'])->name('users.status');
+    });
 
+
+    Route::group(['prefix' =>'role'], function () {
+        Route::get('/', [RoleController::class, 'rolepermission'])->name('role');
+        Route::get('/create', [RoleController::class, 'create'])->name('role.create');
+        Route::post('/store', [RoleController::class, 'store'])->name('role.store');
+        Route::get('/edit/{id}', [RoleController::class, 'edit'])->name('role.edit');
+        Route::post('/update/{id}', [RoleController::class, 'update'])->name('role.update');
+        Route::delete('/delete/{id}', [RoleController::class, 'delete'])->name('role.delete');
+        // Route::get('/view/{id}', [RoleController::class, 'view'])->name('roles.view');
+
+    });
+    Route::group(['prefix' =>'artisan'], function () {
+        Route::get('/', [ArtisanController::class, 'index'])->name('artisan');
+        Route::get('/create', [ArtisanController::class, 'create'])->name('artisan.create');
+        Route::post('/store', [ArtisanController::class, 'store'])->name('artisan.store');
+        Route::get('/edit/{id}', [ArtisanController::class, 'edit'])->name('artisan.edit');
+        Route::post('/update/{id}', [ArtisanController::class, 'update'])->name('artisan.update');
+        Route::delete('/delete/{id}', [ArtisanController::class, 'delete'])->name('artisan.delete');
+        Route::get('/view/{id}', [ArtisanController::class, 'view'])->name('artisan.view');
+
+    });
 });
 require __DIR__.'/authadmin.php';

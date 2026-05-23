@@ -135,9 +135,9 @@
                                         <label class="form-label" for="fp-default">Birthday</label>
                                         <input type="date" id="fp-default" class="form-control flatpickr-basic flatpickr-input active" name="birthday" placeholder="18 June, 2020"  @if ($admin->profile->birthday)
                                         value="{{$admin->profile->birthday}}"
-                                    @else
-                                        value="{{old('birthday')}}"
-                                    @endif />
+                                        @else
+                                            value="{{old('birthday')}}"
+                                        @endif />
                                     </div>
                                     <div class="col-12 col-sm-6 mb-1">
                                         <label class="form-label" class="d-block">Gender</label>

@@ -18,12 +18,12 @@
             <div class="content-header-left col-md-9 col-12 mb-2">
                 <div class="row breadcrumbs-top">
                     <div class="col-12">
-                        <h2 class="content-header-title float-start mb-0">Tag</h2>
+                        <h2 class="content-header-title float-start mb-0">Artisanat</h2>
                         <div class="breadcrumb-wrapper">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><a href="{{route('admin.admin')}}">Home</a>
                                 </li>
-                                <li class="breadcrumb-item active">Artisanat
+                                <li class="breadcrumb-item active">Artisanats
                                 </li>
                             </ol>
                         </div>
@@ -50,7 +50,7 @@
                                     <tr>
                                         <th>#</th>
                                         <th>Name</th>
-                                        <th>description</th>
+                                        <th>Description</th>
                                         <th colspan="2">Actions</th>
                                     </tr>
                                 </thead>
@@ -67,7 +67,7 @@
                                                 <span class="fw-bold">{{$artisanat->description}}</span>
                                             </td>
                                             <td>
-                                                <div class="btn-group" role="group" aria-label="Basic example">
+                                                <div class="d-flex gap-1" role="group"  aria-label="Basic example">
                                                     <a href="{{route('admin.artisanat.edit',$artisanat->id)}}" class="btn btn-outline-primary btn-min-width box-shadow-3 mr-1 mb-1">edit</a>
                                                     <form action="{{route('admin.artisanat.delete',$artisanat->id)}}" method="POST">
                                                         @csrf

@@ -21,6 +21,7 @@ class Admin extends Authenticatable implements CanResetPasswordContract
         'name',
         'email',
         'password',
+        'role_id'
     ];
 
 
@@ -42,6 +43,12 @@ class Admin extends Authenticatable implements CanResetPasswordContract
     public function profile(){
         return $this->hasOne(AdminProfile::class,'admin_id' , 'id')
         ->withDefault();
+    }
+
+
+    public function role()
+    {
+        return $this->belongsTo(Role::class, 'role_id');
     }
 
 
