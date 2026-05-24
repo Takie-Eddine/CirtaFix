@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\Admin\ArtisanatController;
 use App\Http\Controllers\Admin\ArtisanController;
+use App\Http\Controllers\Admin\ClientController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\MapController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\RoleController;
@@ -63,5 +65,18 @@ Route::group(['namespace' => 'Admin' ,'middleware' => ['auth:admin', 'verified']
         Route::get('/view/{id}', [ArtisanController::class, 'view'])->name('artisan.view');
 
     });
+
+    Route::group(['prefix' =>'client'], function () {
+        Route::get('/', [ClientController::class, 'index'])->name('client');
+        Route::get('/create', [ClientController::class, 'create'])->name('client.create');
+        Route::post('/store', [ClientController::class, 'store'])->name('client.store');
+        Route::get('/edit/{id}', [ClientController::class, 'edit'])->name('client.edit');
+        Route::post('/update/{id}', [ClientController::class, 'update'])->name('client.update');
+        Route::delete('/delete/{id}', [ClientController::class, 'delete'])->name('client.delete');
+        Route::get('/view/{id}', [ClientController::class, 'view'])->name('client.view');
+
+    });
+
+    Route::get('/map', [MapController::class, 'index'])->name('map');
 });
 require __DIR__.'/authadmin.php';

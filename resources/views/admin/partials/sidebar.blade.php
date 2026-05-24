@@ -67,6 +67,16 @@
                         </li>
                     </ul>
                 </li>
+                <li class=" nav-item"><a class="d-flex align-items-center" href="#"><i data-feather='user'></i><span class="menu-title text-truncate" data-i18n="Client">Client</span></a>
+                    <ul class="menu-content">
+                        <li><a class="d-flex align-items-center" href="{{route('admin.client')}}"><i data-feather="circle"></i><span class="menu-item text-truncate" data-i18n="List">List</span></a>
+                        </li>
+                        <li><a class="d-flex align-items-center" href="{{route('admin.client.create')}}"><i data-feather="circle"></i><span class="menu-item text-truncate" data-i18n="Add">Add</span></a>
+                        </li>
+                    </ul>
+                </li>
+                <li class=" nav-item"><a class="d-flex align-items-center" href="{{route('admin.map')}}"><i data-feather='map'></i></i><span class="menu-title text-truncate" data-i18n="Map">Map</span><span class="badge badge-light-warning rounded-pill ms-auto me-1"></span></a>
+                </li>
             </ul>
         </div>
 </div>

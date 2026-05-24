@@ -34,6 +34,13 @@ return[
         'artisan.update'   => 'Update Artisans',
         'artisan.delete'   => 'Delete Artisans',
 
+        // Client
+        'client.view'     => 'View Client',
+        'client.create'   => 'Create Client',
+        'client.update'   => 'Update Client',
+        'client.delete'   => 'Delete Client',
+
+
     ],
 
 ];

@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules;
 use Symfony\Component\Intl\Countries;
+use Illuminate\Support\Facades\Http;
 
 class ArtisanController extends Controller
 {
@@ -154,6 +155,13 @@ class ArtisanController extends Controller
         $artisan->delete();
         toastr()->success('Deleted successfully!', 'Congrats', ['timeOut' => 5000]);
         return redirect()->back();
+    }
+
+
+    public function view($id){
+
+    $client = Artisan::findOrFail($id);
+    return view('admin.artisan.view',compact('client'));
     }
 
 }

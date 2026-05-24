@@ -2,10 +2,10 @@
 
 @section('title', 'Role & Permission')
 
-@section('style')
+@push('style')
 
 
-@endsection
+@endpush
 
 
 

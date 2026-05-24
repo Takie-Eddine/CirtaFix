@@ -51,6 +51,7 @@
                                         <th>Name</th>
                                         <th>Email</th>
                                         <th>Artisant</th>
+                                        <th>Phone</th>
                                         <th colspan="2">Actions</th>
                                     </tr>
                                 </thead>
@@ -61,13 +62,16 @@
                                                 <span class="fw-bold">{{$artisan->id}}</span>
                                             </td>
                                             <td>
-                                                <span class="fw-bold">{{$artisan->name}}</span>
+                                                <span class="fw-bold"><a href="{{route('admin.artisan.view',$artisan->id)}}">{{$artisan->name}}</a></span>
                                             </td>
                                             <td>
                                                 <span class="fw-bold">{{$artisan->email}}</span>
                                             </td>
                                             <td>
                                                 <span class="fw-bold">{{optional($artisan->artisanat)->name}}</span>
+                                            </td>
+                                            <td>
+                                                <span class="fw-bold">{{optional($artisan->profile)->phone}}</span>
                                             </td>
                                             <td>
                                                 <div class="d-flex gap-1" role="group"  aria-label="Basic example">

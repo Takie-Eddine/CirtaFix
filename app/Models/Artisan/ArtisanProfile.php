@@ -15,7 +15,7 @@ class ArtisanProfile extends Model
 
     protected $fillable = [
         'artisan_id' , 'first_name' , 'last_name' , 'birthday' , 'gender' , 'street_address' ,
-        'photo' , 'city' , 'country' , 'phone', 'pincode', 'address_work', 'trade_license',
+        'photo' , 'city' , 'country' , 'phone', 'pincode', 'address_work', 'trade_license', 'latitude' , 'longitude'
     ];
 
     public function user(){
